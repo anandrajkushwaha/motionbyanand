@@ -786,6 +786,10 @@
     font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.03em;margin-top:8px;color:#12151b;
   }
   .sec-head-light h2 em{font-style:italic;font-family:Georgia,serif;font-weight:400;color:var(--accent);}
+  /* AI Videos ab dark hisse me hai: heading aur cards dark theme ke hisaab se */
+  body:not(.lightbg) .sec-head-light h2{color:var(--ink);}
+  body:not(.lightbg) .sec-head-light .kicker{color:var(--muted);}
+  body:not(.lightbg) .aivcard{border:1px solid var(--border);box-shadow:0 14px 34px rgba(0,0,0,.35);}
   .bento .card{
     background:#ffffff;border-color:rgba(10,15,25,.08);
     box-shadow:0 10px 30px rgba(20,30,45,.06);
@@ -1134,6 +1138,15 @@
     <h2>Motion Graphics</h2>
   </div>
   <div class="bh-grid" id="bhGrid">
+    <div class="bhcard bv-lg" data-video="work-06.mp4" data-cursor="play" data-hover>
+      <video src="work-06.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="bhcard bv-md" data-video="work-02.mp4" data-cursor="play" data-hover>
+      <video src="work-02.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="bhcard bv-half" data-video="work-05.mp4" data-cursor="play" data-hover>
+      <video src="work-05.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
     <div class="bhcard bv-half" data-video="work-09-hd.mp4" data-cursor="play" data-hover aria-label="Sybil Intro">
       <video src="work-09.mp4" muted loop playsinline preload="metadata"></video>
     </div>
@@ -1146,29 +1159,39 @@
     <div class="bhcard bv-half" data-video="work-12-hd.mp4" data-cursor="play" data-hover aria-label="Alfred Reimagined">
       <video src="work-12.mp4" muted loop playsinline preload="metadata"></video>
     </div>
+    <div class="bhcard bv-half" data-video="work-07.mp4" data-cursor="play" data-hover>
+      <video src="work-07.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
     <div class="bhcard bv-lg" data-video="work-08.mp4" data-cursor="play" data-hover>
       <video src="work-08.mp4" muted loop playsinline preload="metadata"></video>
     </div>
     <div class="bhcard bv-tall" data-video="work-03.mp4" data-cursor="play" data-hover>
       <video src="work-03.mp4" muted loop playsinline preload="metadata"></video>
     </div>
-    <div class="bhcard bv-lg" data-video="work-06.mp4" data-cursor="play" data-hover>
-      <video src="work-06.mp4" muted loop playsinline preload="metadata"></video>
-    </div>
-    <div class="bhcard bv-md" data-video="work-02.mp4" data-cursor="play" data-hover>
-      <video src="work-02.mp4" muted loop playsinline preload="metadata"></video>
-    </div>
-    <div class="bhcard bv-half" data-video="work-05.mp4" data-cursor="play" data-hover>
-      <video src="work-05.mp4" muted loop playsinline preload="metadata"></video>
-    </div>
-    <div class="bhcard bv-half" data-video="work-07.mp4" data-cursor="play" data-hover>
-      <video src="work-07.mp4" muted loop playsinline preload="metadata"></video>
-    </div>
     <div class="bhcard bv-half bv-fit" data-video="work-04.mp4" data-cursor="play" data-hover>
       <video src="work-04.mp4" muted loop playsinline preload="metadata"></video>
     </div>
     <div class="bhcard bv-half" data-video="work-01.mp4" data-cursor="play" data-hover>
       <video src="work-01.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: AI VIDEOS ============ -->
+<section class="ai-vid-sec" id="aiVidSec">
+  <div class="sec-head sec-head-light">
+    <div class="kicker">Generative</div>
+    <h2>AI Videos</h2>
+  </div>
+  <div class="aiv-grid" id="aivGrid">
+    <div class="aivcard av-lg" data-video="ai-brand.mp4" data-cursor="play" data-hover>
+      <video src="ai-brand.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="aivcard av-tall" data-video="ai-sports.mp4" data-cursor="play" data-hover>
+      <video src="ai-sports.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="aivcard av-lg" data-video="ai-fathers.mp4" data-cursor="play" data-hover>
+      <video src="ai-fathers.mp4" muted loop playsinline preload="metadata"></video>
     </div>
   </div>
 </section>
@@ -1343,7 +1366,8 @@
 </section>
 
 <!-- ============ SECTION 3: AI CONCEPT SERIES ============ -->
-<section class="ai-sec" id="aiSec">
+<!-- Voice AI section abhi frontend se hidden hai. Wapas dikhane ke liye style="display:none" hata do. -->
+<section class="ai-sec" id="aiSec" style="display:none" aria-hidden="true">
   <div class="sec-head">
     <div class="kicker">Concept Series</div>
     <h2>Voice AI</h2>
@@ -1519,24 +1543,6 @@
   </div>
 </section>
 
-<!-- ============ SECTION 5: AI VIDEOS ============ -->
-<section class="ai-vid-sec" id="aiVidSec">
-  <div class="sec-head sec-head-light">
-    <div class="kicker">Generative</div>
-    <h2>AI Videos</h2>
-  </div>
-  <div class="aiv-grid" id="aivGrid">
-    <div class="aivcard av-lg" data-video="ai-brand.mp4" data-cursor="play" data-hover>
-      <video src="ai-brand.mp4" muted loop playsinline preload="metadata"></video>
-    </div>
-    <div class="aivcard av-tall" data-video="ai-sports.mp4" data-cursor="play" data-hover>
-      <video src="ai-sports.mp4" muted loop playsinline preload="metadata"></video>
-    </div>
-    <div class="aivcard av-lg" data-video="ai-fathers.mp4" data-cursor="play" data-hover>
-      <video src="ai-fathers.mp4" muted loop playsinline preload="metadata"></video>
-    </div>
-  </div>
-</section>
 
 
 <!-- ============ SECTION 6: ABOUT ME ============ -->
@@ -2072,9 +2078,9 @@ gsap.from('.bh-sec .sec-head > *',{
   scrollTrigger:{trigger:'.bh-sec',start:'top 84%',once:true}
 });
 
-/* section 3 se aage light theme hi rehti hai; upar wapas jao to dark */
+/* About se aage light theme rehti hai; upar wapas jao to dark */
 ScrollTrigger.create({
-  trigger:'#aiSec', start:'top 62%',
+  trigger:'#about', start:'top 62%',
   onEnter:()=>document.body.classList.add('lightbg'),
   onLeaveBack:()=>document.body.classList.remove('lightbg')
 });
