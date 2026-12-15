@@ -1133,6 +1133,18 @@
     <h2>Motion Graphics</h2>
   </div>
   <div class="bh-grid" id="bhGrid">
+    <div class="bhcard bv-half" data-video="work-09-hd.mp4" data-cursor="play" data-hover aria-label="Sybil Intro">
+      <video src="work-09.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="bhcard bv-half" data-video="work-10-hd.mp4" data-cursor="play" data-hover aria-label="Sigma 2.0 Launch">
+      <video src="work-10.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="bhcard bv-half" data-video="work-11-hd.mp4" data-cursor="play" data-hover aria-label="Sweepstakes 2.0 Launch">
+      <video src="work-11.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="bhcard bv-half" data-video="work-12-hd.mp4" data-cursor="play" data-hover aria-label="Alfred Reimagined">
+      <video src="work-12.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
     <div class="bhcard bv-lg" data-video="work-08.mp4" data-cursor="play" data-hover>
       <video src="work-08.mp4" muted loop playsinline preload="metadata"></video>
     </div>
@@ -2092,7 +2104,7 @@ gsap.to('#scrollCue',{
 });
 
 /* stats count-up (bento) */
-let counted=false;
+var counted=false; /* var: ScrollTrigger ise declare hone se pehle call kar sakta hai */
 function countStats(){
   if(counted) return; counted=true;
   document.querySelectorAll('.stats [data-count]').forEach(el=>{
@@ -2171,8 +2183,11 @@ document.querySelectorAll('[data-video]').forEach(card=>{
     const src = card.dataset.video;
     if(!src || card.classList.contains('empty')) return;
     lbVideo.src = src;
+    /* click par sound ke saath chale */
+    lbVideo.muted = false;
+    lbVideo.volume = 1;
     lb.classList.add('open');
-    lbVideo.play();
+    lbVideo.play().catch(()=>{ lbVideo.muted = true; lbVideo.play(); });
   });
 });
 function closeLB(){ lb.classList.remove('open'); lbVideo.pause(); lbVideo.src=''; }
